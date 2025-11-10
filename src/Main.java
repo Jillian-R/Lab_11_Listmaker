@@ -10,38 +10,32 @@ public class Main {
         boolean done = false;
         String cmd;
 
-        // Main menu loop
+
         do {
             displayList();
             displayMenu();
 
-            // Get menu command (using SafeInput if available)
-            cmd = SafeInput.getRegExString(in, "Enter command [A, D, I, P, Q]: ", "[AaDdIiPpQq]");
-            cmd = cmd.toUpperCase();
 
-            switch (cmd) {
-                case "A":
-                    addItem();
-                    break;
-                case "D":
-                    deleteItem();
-                    break;
-                case "I":
-                    insertItem();
-                    break;
-                case "P":
-                    printList();
-                    break;
-                case "Q":
-                    done = quitProgram();
-                    break;
+            cmd = SafeInput.getRegExString(in, "Enter command [A, D, I, P, Q]: ", "[AaDdIiPpQq]");
+
+            if (cmd.equalsIgnoreCase("A")) {
+                addItem();
+            } else if (cmd.equalsIgnoreCase("D")) {
+                deleteItem();
+            } else if (cmd.equalsIgnoreCase("I")) {
+                insertItem();
+            } else if (cmd.equalsIgnoreCase("P")) {
+                printList();
+            } else if (cmd.equalsIgnoreCase("Q")) {
+                done = quitProgram();
             }
+
         } while (!done);
 
         System.out.println("Goodbye!");
     }
 
-    // ---- MENU OPTION METHODS ----
+
 
     private static void addItem() {
         String item = SafeInput.getNonZeroLenString(in, "Enter item to add: ");
@@ -90,7 +84,7 @@ public class Main {
         return confirm;
     }
 
-    // ---- UTILITY METHODS ----
+
 
     private static void displayList() {
         System.out.println("\n=== CURRENT LIST ===");
